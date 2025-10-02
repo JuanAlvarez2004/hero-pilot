@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Oi&display=swap');
+
+:root {
+  --color-yellow: #e09f3e;
+  --color-red: #9e2a2b;
+  --color-orange: #f25623;
+  --color-black: #171717;
+}
+
+.oi-regular {
+  font-family: "Oi", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.header {
+  position: relative;
+  z-index: 400;
+}
+
+h1 {
+  color: var(--color-red);
+  font-size: 8rem;
+  text-align: center;
+  flex-shrink: 0; 
+  position: relative;
+  z-index: 500;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; 
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+}
+
+html {
+  filter: contrast(1.1) saturate(1.2);
+}
+
+body {
+  background: 
+    radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.3) 100%),
+    var(--color-red);
+}
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  flex: 1; 
+  min-height: 0; 
+}
+
+.container-pilot {
+  z-index: 200;
+  margin-bottom: 7%;
+  scale: 4;
+}
+
+.container-pilot img, .container-tire-1 img, .container-tire-2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.container-pilot img { 
+  opacity: .9;
+}
+
+.container-tire-1, .container-tire-2 {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  filter: contrast(1.3);
+  opacity: .9;
+}
+
+.container-tire-1 {
+  left: 24%;
+  bottom: 10%;
+  scale: 2.6;
+  transform: rotate(-20deg);
+  z-index: -1;
+}
+
+.container-tire-2 {
+  right: 26%;
+  left: auto;
+  top: 20%;
+  scale: 2.6;
+  transform: rotate(50deg);
+  z-index: -1;
+}
+
